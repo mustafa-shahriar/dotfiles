@@ -6,6 +6,9 @@ git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
 
+git config --global user.name "mustafa-shahriar"
+git config --global user.email "mostafashahriar598@gmail.com"
+
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 yay -s zen-browser-bin
