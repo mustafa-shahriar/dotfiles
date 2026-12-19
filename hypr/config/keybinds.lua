@@ -20,15 +20,11 @@ hl.bind(mainMod .. "+ SHIFT + J", hl.dsp.layout("togglesplit")) -- dwindle only
 -- screenshots
 hl.bind(
 	"Print",
-	hl.dsp.exec_cmd(
-		'grim -g "$(slurp)" - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | dunstify "Screenshot of the region taken" -t 1000'
-	)
+	hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot region")
 )
 hl.bind(
 	"SHIFT + Print",
-	hl.dsp.exec_cmd(
-		'grim - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | dunstify "Screenshot of whole screen taken" -t 1000'
-	)
+	hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot screen")
 )
 -- hl.bind("ALT + Tab", hl.dsp.window.fullscreen("maximized", "toggle"))
 

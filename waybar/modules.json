@@ -1,8 +1,8 @@
 {
-  "custom/arch": {
-    "format": "󰣇",
+  "custom/os": {
+    "format": "",
     "tooltip": true,
-    "tooltip-format": "btw"
+    "tooltip-format": "Ubuntu"
   },
 
   "hyprland/workspaces": {

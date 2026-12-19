@@ -9,7 +9,7 @@
   "margin-bottom": 0,
 
   "modules-left": [
-    "custom/arch",
+    "custom/os",
     "hyprland/workspaces"
   ],
   "modules-center": [
@@ -26,10 +26,10 @@
     "custom/power",
   ],
 
-  "custom/arch": {
-    "format": "󰣇",
+  "custom/os": {
+    "format": "",
     "tooltip": true,
-    "tooltip-format": "btw"
+    "tooltip-format": "Ubuntu"
   },
 
   "hyprland/workspaces": {
