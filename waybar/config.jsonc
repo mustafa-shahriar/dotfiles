@@ -20,8 +20,13 @@
     "cpu",
     "memory",
     "pulseaudio",
+
+    "backlight",
     "idle_inhibitor",
     "custom/notification",
+
+    "network",
+    "battery",
     "idle_inhibitor",
     "custom/power",
   ],
@@ -135,14 +140,14 @@
     "tooltip": true,
     "format": "<span size='11pt'>{icon}</span>",
     "format-icons": {
-      "notification": "󱅫",
-      "none": "󰂜",
-      "dnd-notification": "󰂠",
-      "dnd-none": "󰪓",
-      "inhibited-notification": "󰂛",
-      "inhibited-none": "󰪑",
-      "dnd-inhibited-notification": "󰂛",
-      "dnd-inhibited-none": "󰪑"
+      "notification": " 󱅫 ",
+      "none": " 󰂜 ",
+      "dnd-notification": " 󰂠 ",
+      "dnd-none": " 󰪓 ",
+      "inhibited-notification": " 󰂛 ",
+      "inhibited-none": " 󰪑 ",
+      "dnd-inhibited-notification": " 󰂛 ",
+      "dnd-inhibited-none": " 󰪑 "
     },
     "return-type": "json",
     "exec-if": "which swaync-client",
@@ -150,6 +155,58 @@
     "on-click": "swaync-client -t -sw",
     "on-click-right": "swaync-client -d -sw",
     "escape": true
+  },
+
+  "battery": {
+      "states": {
+        "warning": 30,
+        "critical": 15
+      },
+      "format": " {icon} {capacity}%",
+      "format-charging": " 󰂄 {capacity}%",
+      "format-plugged": "  {capacity}%",
+      "format-icons": [
+        "󰁺",
+        "󰁻",
+        "󰁼",
+        "󰁽",
+        "󰁾",
+        "󰁿",
+        "󰂀",
+        "󰂁",
+        "󰂂",
+        "󰁹"
+      ],
+      "tooltip": true
+  },
+  "network": {
+    "interface": "wlan0",
+
+    "format-wifi": " ",
+    "format-disconnected": "󰖪 ",
+
+    "tooltip-format-wifi": "  {essid}",
+    "tooltip-format-disconnected": "󰖪  Disconnected",
+
+    "on-click": "iwgtk"
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": " {icon} {percent}%",
+    "format-icons": [
+      "󰃞",
+      "󰃟",
+      "󰃠"
+    ],
+
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-",
+
+    "tooltip-format": "Brightness: {percent}%"
+  },
+  "custom/sep": {
+    "format": "|",
+    "tooltip": false,
+    "interval": "once"
   }
 }
-
