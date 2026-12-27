@@ -37,11 +37,11 @@ input type:touchpad {
 
 # Keep the same everyday apps and ambient services as the Hyprland session.
 exec fcitx5 -d
-# exec transmission-daemon
 # exec zen-browser
 exec wl-clip-persist --clipboard regular
 exec swaybg -i $HOME/Pictures/wall-3.jpg -m fill
 exec wlsunset -l 23.810331 -L 90.4125 -t 4000 -T 4010
+exec $HOME/.local/bin/transmission-daemon
 
 exec ~/.config/sway/ags.sh
 

@@ -1,7 +1,13 @@
 import { Astal, Gdk, Gtk } from "ags/gtk3"
 import app from "ags/gtk3/app"
-import { Accessor, Node } from "ags"
-import { closePopup, popupVisible, popupVisibleOnMonitor } from "../lib/popup"
+import cairo from "gi://cairo"
+import { Accessor, Node, createEffect } from "ags"
+import {
+  anyPopupVisible,
+  closePopup,
+  popupVisible,
+  popupVisibleOnMonitor,
+} from "../lib/popup"
 import { closePasswordPrompt, promptNetwork } from "../lib/wifi"
 import { WifiPopup } from "./Wifi"
 import { AudioPopup } from "./Audio"
@@ -59,6 +65,71 @@ function BasePopupWindow({
     >
       {children}
     </window>
+  )
+}
+
+export function PopupBackdrop({
+  gdkmonitor,
+}: {
+  gdkmonitor: Gdk.Monitor
+}) {
+  let win: Astal.Window | null = null
+  const active = anyPopupVisible()
+  const geometry = gdkmonitor.get_geometry()
+  // Generated cairo types omit methods on the foreign Region struct.
+  type InputRegion = Parameters<Gdk.Window["input_shape_combine_region"]>[0]
+  type RegionWithRect = InputRegion & {
+    unionRectangle(rect: cairo.RectangleInt): void
+  }
+  const emptyRegion = new cairo.Region() as unknown as RegionWithRect
+  const fullRegion = new cairo.Region() as unknown as RegionWithRect
+  fullRegion.unionRectangle(
+    new cairo.RectangleInt({
+      x: 0,
+      y: 0,
+      width: geometry.width,
+      height: geometry.height,
+    }),
+  )
+
+  function setInputRegion(isActive: boolean) {
+    const gw = win?.get_window()
+    if (!gw) return
+    gw.input_shape_combine_region(isActive ? fullRegion : emptyRegion, 0, 0)
+    // GTK's Wayland backend only commits the input region on the next paint.
+    win?.queue_draw()
+  }
+
+  createEffect(() => {
+    setInputRegion(active())
+  })
+
+  return (
+    <window
+      class="popup-backdrop"
+      namespace="ags-popup-backdrop"
+      gdkmonitor={gdkmonitor}
+      application={app}
+      layer={Astal.Layer.TOP}
+      keymode={Astal.Keymode.NONE}
+      exclusivity={Astal.Exclusivity.IGNORE}
+      anchor={
+        Astal.WindowAnchor.TOP |
+        Astal.WindowAnchor.BOTTOM |
+        Astal.WindowAnchor.LEFT |
+        Astal.WindowAnchor.RIGHT
+      }
+      $={(self) => {
+        win = self
+        self.add_events(Gdk.EventMask.BUTTON_PRESS_MASK)
+        self.connect("realize", () => setInputRegion(active.peek()))
+        setInputRegion(active.peek())
+      }}
+      onButtonPressEvent={() => {
+        closePopup()
+        return true
+      }}
+    />
   )
 }
 

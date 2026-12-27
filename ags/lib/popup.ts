@@ -31,6 +31,10 @@ export function popupVisible(gdkmonitor: Gdk.Monitor, kind: PopupKind) {
   )
 }
 
+export function anyPopupVisible() {
+  return activePopup((current) => current !== null)
+}
+
 export function popupVisibleOnMonitor(
   gdkmonitor: Gdk.Monitor,
   kinds?: readonly PopupKind[],

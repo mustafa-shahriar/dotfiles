@@ -329,7 +329,8 @@ $bar-pill-inner: 20px; // + 1px top/bottom border = 22px total
 
 // Popup shell & shared primitives
 .popup-window,
-.notification-popups {
+.notification-popups,
+.popup-backdrop {
   padding: 0;
   background: transparent;
 }

@@ -1,6 +1,7 @@
 import { For } from "ags"
 import { Gtk } from "ags/gtk3"
 import { focusWorkspace, workspaces } from "../lib/sway"
+import { closePopup } from "../lib/popup"
 
 export default function Workspace() {
   return (
@@ -14,7 +15,10 @@ export default function Workspace() {
                 : "workspace"
             )}
             tooltipText={`Workspace ${workspace.num}`}
-            onClicked={() => focusWorkspace(workspace.num)}
+            onClicked={() => {
+              closePopup()
+              focusWorkspace(workspace.num)
+            }}
           >
             <label label={`${workspace.num}`} />
           </button>
