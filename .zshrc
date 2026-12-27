@@ -41,3 +41,7 @@ fi
 
 bindkey '^H' backward-kill-word
 bindkey '^Y' autosuggest-accept
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/mustafa/.local/bin:$PATH"
