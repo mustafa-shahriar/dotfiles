@@ -1,0 +1,36 @@
+# AGS macOS-style Sway top bar
+
+A GTK3/AGS v2 top bar for Sway with workspaces on the left, a centered clock,
+and system stats, audio, notifications, and power controls on the right.
+
+Audio, calendar, notification, and power panels open on click in separate
+windows below the bar; press Escape or click the active bar item again to close
+them. The power panel offers sleep, Sway logout, and shutdown.
+
+## Layout
+
+```text
+app.ts                          Entry point, creates windows per monitor
+style.scss                      Design tokens and GTK3 visual theme
+lib/
+  sway.ts                       Sway IPC: workspace state, events, logout
+  stats.ts                      CPU and memory polling (/proc)
+  popup.ts                      Active popup state per monitor
+  audio.ts                      AstalWp output/route state and actions
+  notifications.ts              AstalNotifd daemon state, history, and toasts
+widget/
+  Bar.tsx                       Top bar window and layout
+  Workspace.tsx                 Workspace switcher pills
+  SysStats.tsx                  CPU and memory readout pill
+  Audio.tsx                     Bar icon and output/volume popup
+  Clock.tsx                     Bar clock and calendar popup
+  Power.tsx                     Bar icon and power menu popup
+  PopupWindow.tsx               Shared popup window shell
+  Notifications/
+    index.tsx                   Bar icon with unread badge and DND indicator
+    NotificationCard.tsx        Shared card component for history and toasts
+    History.tsx                 Notification center panel
+    Popups.tsx                  Top-right toast stack window
+```
+
+See [INSTALL.md](./INSTALL.md) for Ubuntu and Arch setup.

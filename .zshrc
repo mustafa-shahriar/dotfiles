@@ -5,8 +5,7 @@ export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/.zig/:$PATH"
 export NVM_DIR="$HOME/.config/nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-export EDITOR=nvim
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completionexport EDITOR=nvim
 export VISUAL="$EDITOR"
 
 ZSH_THEME="af-magic"
@@ -30,14 +29,14 @@ alias t="tmux"
 alias zen="~/.zen/zen"
 alias fm="yazi"
 
-if [ $(ps ax | grep "[s]sh-agent" | wc -l) -eq 0 ] ; then
-    eval "$(ssh-agent -s)" > /dev/null
-    echo "export SSH_AUTH_SOCK=$SSH_AUTH_SOCK" > "$HOME/.ssh/agent.env"
-    echo "export SSH_AGENT_PID=$SSH_AGENT_PID" >> "$HOME/.ssh/agent.env"
-    ssh-add "$HOME/.ssh/github" > /dev/null 2>&1
-else
-    source "$HOME/.ssh/agent.env" > /dev/null
-fi
+# if [ $(ps ax | grep "[s]sh-agent" | wc -l) -eq 0 ] ; then
+#     eval "$(ssh-agent -s)" > /dev/null
+#     echo "export SSH_AUTH_SOCK=$SSH_AUTH_SOCK" > "$HOME/.ssh/agent.env"
+#     echo "export SSH_AGENT_PID=$SSH_AGENT_PID" >> "$HOME/.ssh/agent.env"
+#     ssh-add "$HOME/.ssh/github" > /dev/null 2>&1
+# else
+#     source "$HOME/.ssh/agent.env" > /dev/null
+# fi
 
 bindkey '^H' backward-kill-word
 bindkey '^Y' autosuggest-accept

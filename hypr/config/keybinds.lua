@@ -10,7 +10,7 @@ hl.bind(
 	mainMod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -20,17 +20,13 @@ hl.bind(mainMod .. "+ SHIFT + J", hl.dsp.layout("togglesplit")) -- dwindle only
 -- screenshots
 hl.bind(
 	"Print",
-	hl.dsp.exec_cmd(
-		'grim -g "$(slurp)" - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | dunstify "Screenshot of the region taken" -t 1000'
-	)
+	hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot region")
 )
 hl.bind(
 	"SHIFT + Print",
-	hl.dsp.exec_cmd(
-		'grim - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | dunstify "Screenshot of whole screen taken" -t 1000'
-	)
+	hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot screen")
 )
-hl.bind("ALT + Tab", hl.dsp.window.fullscreen("maximized", "toggle"))
+-- hl.bind("ALT + Tab", hl.dsp.window.fullscreen("maximized", "toggle"))
 
 local left = "h"
 local right = "l"

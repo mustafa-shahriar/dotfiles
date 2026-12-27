@@ -1,0 +1,25 @@
+# Font
+font-family = JetBrains Mono
+font-size = 12
+
+# Look
+theme = TokyoNight
+
+# Show the tab bar only when there are 2+ tabs
+window-show-tab-bar = auto
+
+# Match the titlebar/tabs to the theme
+window-theme = ghostty
+gtk-titlebar = falsebackground-opacity = 0.95
+
+window-padding-x = 8
+window-padding-y = 8
+
+# Cursor
+cursor-style = bar
+cursor-style-blink = false
+
+# Behavior
+copy-on-select = clipboard
+confirm-close-surface = false
+scrollback-limit = 10000000

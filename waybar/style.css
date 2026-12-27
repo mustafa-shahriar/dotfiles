@@ -30,7 +30,7 @@ window#waybar {
 }
 
 /* ── Generic module pill ───────────────────────────────────────────────── */
-#custom-arch,
+#custom-os,
 #workspaces,
 #clock,
 #cpu,
@@ -59,8 +59,8 @@ window#waybar {
   border-right: 1px solid #292e42;
 }
 
-/* ── Arch logo ─────────────────────────────────────────────────────────── */
-#custom-arch {
+/* ── Ubuntu logo ───────────────────────────────────────────────────────── */
+#custom-os {
   color: #7dcfff;
   font-size: 15px;
   padding: 0 10px 0 6px;
@@ -68,7 +68,7 @@ window#waybar {
   margin-right: 2px;
 }
 
-#custom-arch:hover {
+#custom-os:hover {
   color: #2ac3de;
 }
 
@@ -91,8 +91,10 @@ window#waybar {
   box-shadow: none;
 }
 
-#workspaces button.active {
+#workspaces button.active,
+#workspaces button.focused {
   color: #7dcfff;
+  background: #292e42;
 }
 
 #workspaces button.urgent {

@@ -1,0 +1,7 @@
+tabbar tabbox {
+  background: #16161e;
+}
+tabbar tab:selected {
+  background: #292e42;
+  color: #7dcfff;
+}

@@ -5,7 +5,7 @@
 --
 
 local torrent = "transmission-daemon"
-local eye = "hyprsunset --temperature 4000 --gamma 90"
+local eye = "~/.local/bin/desktop-tools night-light"
 local browser = "~/.zen/zen"
 local notification_deamon = "swaync"
 hl.on("hyprland.start", function()
