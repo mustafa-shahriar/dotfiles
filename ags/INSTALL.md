@@ -9,6 +9,9 @@ notification libraries.
   windows, WirePlumber audio controls, and the notification daemon.
 - **GTK/GJS:** GJS, GObject Introspection, GTK3, and GTK Layer Shell provide the
   runtime used by the bar. The bar itself uses GTK3.
+- **Wi-Fi:** NetworkManager provides wireless scanning and connections; the
+  config talks to it directly through `libnm` (`gi://NM?version=1.0`, no extra
+  Astal module needed).
 - **Audio:** PipeWire and WirePlumber 0.5 provide output devices; the config
   talks to them through AstalWp.
 - **Session and power:** Sway provides `swaymsg` for workspace and logout
@@ -28,7 +31,7 @@ These commands were tested on Ubuntu 26.04:
 sudo apt update
 sudo apt install -y \
   build-essential git meson ninja-build npm nodejs golang-go gjs \
-  sway pipewire wireplumber \
+  sway pipewire wireplumber network-manager gir1.2-nm-1.0 \
   gobject-introspection libgirepository1.0-dev \
   libgtk-3-dev libgtk-layer-shell-dev \
   libgtk-4-dev libgtk4-layer-shell-dev \
@@ -90,7 +93,7 @@ Ensure the desktop runtime packages are installed, then install the AGS/Astal
 packages from the AUR:
 
 ```sh
-sudo pacman -S sway pipewire wireplumber dart-sass
+sudo pacman -S sway pipewire wireplumber networkmanager dart-sass
 yay -S aylurs-gtk-shell-git libastal-meta ttf-inter
 ```
 

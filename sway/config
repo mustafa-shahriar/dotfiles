@@ -14,10 +14,10 @@ hide_edge_borders smart
 smart_borders on
 workspace_layout default
 default_orientation auto
-workspace_auto_back_and_forth yes
+workspace_auto_back_and_forth no
 
-gaps inner 2
-gaps outer 2
+gaps inner 0
+gaps outer 0
 
 client.focused          #bb9af7 #1a1b26 #c0caf5 #7dcfff #bb9af7
 client.focused_inactive #3b4261 #1a1b26 #a9b1d6 #3b4261 #3b4261
@@ -37,12 +37,13 @@ input type:touchpad {
 
 # Keep the same everyday apps and ambient services as the Hyprland session.
 exec fcitx5 -d
-# exec transmission-daemon
 # exec zen-browser
 exec wl-clip-persist --clipboard regular
-exec swaybg -i $HOME/images/204.jpg -m fill
+exec swaybg -i $HOME/Pictures/wall-3.jpg -m fill
 exec wlsunset -l 23.810331 -L 90.4125 -t 4000 -T 4010
-exec waybar -c $HOME/.config/waybar/config-sway.jsonc -s $HOME/.config/waybar/style.css
+exec $HOME/.local/bin/transmission-daemon
+
+exec ~/.config/sway/ags.sh
 
 bindsym $mod+Return exec $terminal
 bindsym $mod+q kill
@@ -65,11 +66,11 @@ bindsym $mod+d workspace number 3
 bindsym $mod+f workspace number 4
 bindsym $mod+g workspace number 5
 
-bindsym $mod+Shift+a move container to workspace number 1
-bindsym $mod+Shift+s move container to workspace number 2
-bindsym $mod+Shift+d move container to workspace number 3
-bindsym $mod+Shift+f move container to workspace number 4
-bindsym $mod+Shift+g move container to workspace number 5
+bindsym $mod+Shift+a move container to workspace number 1; workspace 1
+bindsym $mod+Shift+s move container to workspace number 2; workspace 2
+bindsym $mod+Shift+d move container to workspace number 3; workspace 3
+bindsym $mod+Shift+f move container to workspace number 4; workspace 4
+bindsym $mod+Shift+g move container to workspace number 5; workspace 5
 
 bindsym $mod+button4 workspace next
 bindsym $mod+button5 workspace prev
