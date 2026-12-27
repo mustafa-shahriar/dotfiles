@@ -3,7 +3,10 @@ import { Gdk } from "ags/gtk3"
 import { For, createBinding } from "ags"
 import style from "./style.scss"
 import Bar from "./widget/Bar"
-import PopupWindow, { CalendarPopupWindow } from "./widget/PopupWindow"
+import PopupWindow, {
+  CalendarPopupWindow,
+  PopupBackdrop,
+} from "./widget/PopupWindow"
 import { NotificationPopups } from "./widget/Notifications"
 
 app.start({
@@ -11,6 +14,11 @@ app.start({
   main() {
     const monitors = createBinding(app, "monitors")
 
+    For({
+      each: monitors,
+      children: (monitor: Gdk.Monitor) =>
+        PopupBackdrop({ gdkmonitor: monitor }),
+    })
     For({
       each: monitors,
       children: (monitor: Gdk.Monitor) => Bar({ gdkmonitor: monitor }),
