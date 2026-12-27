@@ -18,15 +18,10 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. "+ SHIFT + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 -- screenshots
-hl.bind(
-	"Print",
-	hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot region")
-)
-hl.bind(
-	"SHIFT + Print",
-	hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot screen")
-)
--- hl.bind("ALT + Tab", hl.dsp.window.fullscreen("maximized", "toggle"))
+hl.bind("Print", hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot region"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("~/.local/bin/desktop-tools screenshot screen"))
+
+hl.bind("ALT + Tab", hl.dsp.window.fullscreen("toggle"))
 
 local left = "h"
 local right = "l"
