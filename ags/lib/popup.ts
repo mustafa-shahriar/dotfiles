@@ -1,7 +1,7 @@
 import { Gdk } from "ags/gtk3"
 import { createState } from "ags"
 
-export type PopupKind = "audio" | "clock" | "notifications" | "power"
+export type PopupKind = "wifi" | "audio" | "clock" | "notifications" | "power"
 
 type ActivePopup = { gdkmonitor: Gdk.Monitor; kind: PopupKind } | null
 
@@ -29,6 +29,10 @@ export function popupVisible(gdkmonitor: Gdk.Monitor, kind: PopupKind) {
       current.gdkmonitor === gdkmonitor &&
       current.kind === kind,
   )
+}
+
+export function anyPopupVisible() {
+  return activePopup((current) => current !== null)
 }
 
 export function popupVisibleOnMonitor(
