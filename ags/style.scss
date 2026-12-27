@@ -1,0 +1,787 @@
+// Design tokens
+$bg-bar-top: rgba(24, 26, 35, 0.78);
+$bg-bar-bottom: rgba(15, 16, 23, 0.76);
+$bg-card: rgba(20, 22, 30, 0.94);
+$bg-card-elevated: rgba(255, 255, 255, 0.045);
+$bg-hover: rgba(255, 255, 255, 0.09);
+$bg-active: rgba(255, 255, 255, 0.14);
+$bg-pill: rgba(255, 255, 255, 0.06);
+
+$border-subtle: rgba(255, 255, 255, 0.07);
+$border-default: rgba(255, 255, 255, 0.1);
+$border-strong: rgba(255, 255, 255, 0.16);
+
+$text-primary: #f4f5fa;
+$text-secondary: #b7bdce;
+$text-muted: #7f879d;
+
+$accent: #8fa6ff;
+$accent-text: #d6deff;
+$accent-soft: rgba(143, 166, 255, 0.16);
+$accent-soft-hover: rgba(143, 166, 255, 0.24);
+$accent-border: rgba(143, 166, 255, 0.34);
+
+$cpu-color: #93c5fd;
+$mem-color: #6ee7b7;
+$warn-color: #fbbf24;
+$danger-color: #f87171;
+$danger-soft: rgba(248, 113, 113, 0.14);
+$danger-border: rgba(248, 113, 113, 0.32);
+
+$radius-xs: 5px;
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$radius-pill: 999px;
+
+$shadow-card:
+  0 18px 40px rgba(0, 0, 0, 0.5),
+  0 4px 12px rgba(0, 0, 0, 0.3),
+  inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+$shadow-toast:
+  0 14px 32px rgba(0, 0, 0, 0.48),
+  0 2px 8px rgba(0, 0, 0, 0.28),
+  inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+$transition-fast:
+  background-color 140ms ease,
+  border-color 140ms ease,
+  color 140ms ease,
+  opacity 140ms ease;
+
+// Base reset
+* {
+  font-family: Inter, "Noto Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+button {
+  border: 1px solid transparent;
+  box-shadow: none;
+  background-color: transparent;
+  background-image: none;
+  padding: 0;
+  margin: 0;
+  border-radius: $radius-sm;
+  transition: $transition-fast;
+}
+
+button:hover {
+  background-color: $bg-hover;
+}
+
+button:active {
+  background-color: $bg-active;
+}
+
+button:disabled {
+  opacity: 0.38;
+}
+
+label {
+  padding: 0;
+}
+
+image {
+  color: inherit;
+}
+
+// Top bar
+$bar-height: 22px;
+$bar-pill-inner: 20px; // + 1px top/bottom border = 22px total
+
+.Bar {
+  min-height: $bar-height;
+  background: linear-gradient(to bottom, $bg-bar-top, $bg-bar-bottom);
+  border-bottom: 1px solid $border-default;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+.bar-layout {
+  min-height: $bar-height;
+  padding: 1px 8px;
+}
+
+// Bar buttons & grouped controls
+.bar-group {
+  min-height: $bar-pill-inner;
+  padding: 0 1px;
+  border-radius: $radius-sm;
+  background-color: $bg-card-elevated;
+  border: 1px solid $border-subtle;
+}
+
+.bar-btn {
+  min-width: 24px;
+  min-height: 16px;
+  margin: 1px 0;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: $text-secondary;
+}
+
+.bar-btn:hover {
+  background-color: $bg-hover;
+  color: $text-primary;
+}
+
+.bar-btn.active {
+  background-color: $accent-soft;
+  border-color: $accent-border;
+  color: $accent-text;
+}
+
+.bar-btn.is-muted,
+.bar-btn.is-dnd {
+  color: $text-muted;
+}
+
+.bar-btn.is-dnd.active {
+  color: $warn-color;
+  background-color: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.bar-btn.power:hover {
+  color: $danger-color;
+  background-color: $danger-soft;
+}
+
+.bar-btn.power.active {
+  color: $danger-color;
+  background-color: $danger-soft;
+  border-color: $danger-border;
+}
+
+// Workspaces
+.workspaces {
+  min-height: $bar-pill-inner;
+  padding: 0 1px;
+  border-radius: $radius-sm;
+  background-color: $bg-card-elevated;
+  border: 1px solid $border-subtle;
+}
+
+.workspace {
+  min-width: 19px;
+  min-height: 18px;
+  margin: 1px 0;
+  padding: 0 5px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: $text-secondary;
+  font-feature-settings: "tnum";
+}
+
+.workspace label {
+  font-size: 11px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.workspace:hover {
+  background-color: $bg-hover;
+  color: $text-primary;
+}
+
+.workspace.focused {
+  background-color: $accent;
+  color: #11131c;
+}
+
+.workspace.focused:hover {
+  background-color: #a3b6ff;
+  color: #11131c;
+}
+
+.workspace.focused label {
+  font-weight: 700;
+}
+
+// Center clock
+.clock {
+  min-height: $bar-pill-inner;
+  padding: 0 11px;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-sm;
+  background-color: $bg-card-elevated;
+}
+
+.clock:hover {
+  background-color: $bg-hover;
+  border-color: $border-default;
+}
+
+.clock.active {
+  background-color: $accent-soft;
+  border-color: $accent-border;
+}
+
+.clock-date {
+  color: $text-secondary;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.clock-time {
+  color: $text-primary;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  font-feature-settings: "tnum";
+}
+
+.clock.active .clock-date,
+.clock.active .clock-time {
+  color: $accent-text;
+}
+
+// System stats pill
+.sysstats {
+  min-height: $bar-pill-inner;
+  padding: 0 9px;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-sm;
+  background-color: $bg-card-elevated;
+}
+
+.stat-separator {
+  min-width: 1px;
+  min-height: 11px;
+  background-color: $border-default;
+}
+
+.stat-dot {
+  min-width: 5px;
+  min-height: 5px;
+  border-radius: $radius-pill;
+}
+
+.stat-dot-cpu {
+  background-color: $cpu-color;
+}
+
+.stat-dot-mem {
+  background-color: $mem-color;
+}
+
+.stat-key {
+  color: $text-muted;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.stat-value {
+  color: $text-primary;
+  font-size: 11px;
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+.stat-item.stat-high .stat-value {
+  color: $warn-color;
+}
+
+.stat-item.stat-high .stat-dot {
+  background-color: $warn-color;
+}
+
+.stat-item.stat-critical .stat-value {
+  color: $danger-color;
+}
+
+.stat-item.stat-critical .stat-dot {
+  background-color: $danger-color;
+}
+
+// Notification badge in bar
+.notification-badge {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0 4px;
+  border-radius: $radius-pill;
+  background-color: $accent;
+  color: #11131c;
+  font-size: 9.5px;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+
+.bar-btn.is-dnd .notification-badge {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: $text-primary;
+}
+
+// Popup shell & shared primitives
+.popup-window,
+.notification-popups {
+  padding: 0;
+  background: transparent;
+}
+
+.popup-card {
+  padding: 14px;
+  border: 1px solid $border-default;
+  border-radius: $radius-lg;
+  background-color: $bg-card;
+  box-shadow: $shadow-card;
+}
+
+.popup-header {
+  min-height: 24px;
+  padding: 0 2px;
+}
+
+.popup-title {
+  color: $text-primary;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+
+.popup-subtitle {
+  color: $text-muted;
+  font-size: 11px;
+  font-weight: 500;
+  font-feature-settings: "tnum";
+}
+
+.popup-divider {
+  min-height: 1px;
+  background-color: $border-subtle;
+}
+
+.section-label {
+  padding: 0 2px;
+  color: $text-muted;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+}
+
+.count-pill {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0 6px;
+  border-radius: $radius-pill;
+  background-color: $accent-soft;
+  color: $accent-text;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+.pill-button {
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: $radius-pill;
+  border: 1px solid $border-subtle;
+  background-color: $bg-pill;
+  color: $text-secondary;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pill-button label {
+  font-size: 11px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.pill-button:hover {
+  background-color: $bg-hover;
+  border-color: $border-default;
+  color: $text-primary;
+}
+
+.pill-button.active {
+  background-color: $accent-soft;
+  border-color: $accent-border;
+  color: $accent-text;
+}
+
+.dnd-toggle.active {
+  background-color: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.34);
+  color: $warn-color;
+}
+
+.icon-badge {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: $radius-sm;
+  background-color: $bg-pill;
+  border: 1px solid $border-subtle;
+  color: $text-secondary;
+}
+
+.icon-close-btn {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 2px;
+  border-radius: $radius-pill;
+  color: $text-muted;
+}
+
+.icon-close-btn:hover {
+  background-color: $bg-active;
+  color: $text-primary;
+}
+
+// Menu rows (Audio & Power)
+.menu-row {
+  padding: 7px 9px;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+
+.menu-row:hover {
+  background-color: $bg-hover;
+  border-color: $border-subtle;
+}
+
+.menu-row.active {
+  background-color: $accent-soft;
+  border-color: $accent-border;
+}
+
+.menu-row.active .icon-badge {
+  background-color: rgba(143, 166, 255, 0.22);
+  border-color: rgba(143, 166, 255, 0.36);
+  color: $accent-text;
+}
+
+.menu-row-title {
+  color: $text-primary;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.menu-row.active .menu-row-title {
+  color: $accent-text;
+  font-weight: 600;
+}
+
+.menu-row-sub {
+  color: $text-secondary;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.menu-row.active .menu-row-sub {
+  color: $accent-text;
+  font-weight: 600;
+}
+
+.menu-row-caption {
+  color: $text-muted;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.row-check {
+  color: $accent-text;
+}
+
+// Empty states
+.empty-state {
+  padding: 26px 16px;
+}
+
+.empty-state-icon {
+  color: $text-muted;
+  opacity: 0.6;
+}
+
+.empty-state-title {
+  color: $text-secondary;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.empty-state-subtitle {
+  color: $text-muted;
+  font-size: 11px;
+}
+
+// Audio popup
+.audio-popup {
+  min-width: 276px;
+}
+
+.volume-row {
+  padding: 2px 9px;
+}
+
+.volume-value {
+  color: $text-secondary;
+  font-size: 11px;
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+.mute-btn {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: $radius-sm;
+  background-color: $bg-pill;
+  border: 1px solid $border-subtle;
+  color: $text-secondary;
+}
+
+.mute-btn:hover {
+  background-color: $bg-hover;
+  border-color: $border-subtle;
+  color: $text-primary;
+}
+
+.mute-btn.is-muted {
+  color: $danger-color;
+  background-color: $danger-soft;
+  border-color: $danger-border;
+}
+
+.output-row {
+  min-width: 248px;
+}
+
+scale {
+  padding: 8px 0;
+}
+
+scale trough,
+scale trough:backdrop {
+  min-height: 6px;
+  margin: 0;
+  border: none;
+  border-radius: $radius-pill;
+  outline: none;
+  box-shadow: none;
+  background-color: rgba(255, 255, 255, 0.14);
+  background-image: none;
+}
+
+scale highlight,
+scale highlight:backdrop {
+  margin: 0;
+  border: none;
+  border-radius: $radius-pill;
+  outline: none;
+  box-shadow: none;
+  background: linear-gradient(to right, #7a94ff, #a9bcff);
+}
+
+scale slider,
+scale slider:backdrop {
+  min-width: 14px;
+  min-height: 14px;
+  margin: -5px 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: $radius-pill;
+  outline: none;
+  background-color: #ffffff;
+  background-image: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+scale:hover slider {
+  background-color: $accent-text;
+  border-color: $accent;
+}
+
+// Calendar popup
+.calendar-card {
+  min-width: 296px;
+}
+
+calendar {
+  border: none;
+  padding: 4px 2px 2px;
+  background-color: transparent;
+  color: $text-primary;
+  font-feature-settings: "tnum";
+}
+
+calendar.header {
+  padding: 4px 2px 8px;
+  border: none;
+  border-bottom: 1px solid $border-subtle;
+  background-color: transparent;
+  color: $text-primary;
+  font-weight: 600;
+}
+
+calendar.button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 2px;
+  border-radius: $radius-pill;
+  color: $text-secondary;
+  background-color: transparent;
+}
+
+calendar.button:hover {
+  background-color: $bg-hover;
+  color: $text-primary;
+}
+
+calendar.highlight {
+  color: $text-muted;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+calendar:selected {
+  border-radius: $radius-pill;
+  background-color: $accent;
+  color: #11131c;
+  font-weight: 700;
+}
+
+calendar:indeterminate {
+  color: rgba(127, 135, 157, 0.42);
+}
+
+// Power popup
+.power-menu {
+  min-width: 230px;
+}
+
+.power-action {
+  min-width: 204px;
+}
+
+.power-shutdown:hover {
+  background-color: $danger-soft;
+  border-color: $danger-border;
+}
+
+.power-shutdown:hover .icon-badge {
+  background-color: rgba(248, 113, 113, 0.2);
+  border-color: $danger-border;
+  color: $danger-color;
+}
+
+.power-shutdown:hover .menu-row-title {
+  color: $danger-color;
+}
+
+// Notifications: history & toasts
+.notification-history {
+  min-width: 344px;
+}
+
+.notification-list {
+  min-width: 320px;
+  border: none;
+  background-color: transparent;
+}
+
+.notification-list-inner {
+  padding-right: 4px;
+}
+
+.notification-card {
+  padding: 11px 12px;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  background-color: $bg-card-elevated;
+  transition: $transition-fast;
+}
+
+.notification-history .notification-card:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: $border-default;
+}
+
+.notification-toast {
+  min-width: 326px;
+  padding: 12px 14px;
+  border-radius: $radius-lg;
+  border: 1px solid $border-default;
+  background-color: $bg-card;
+  box-shadow: $shadow-toast;
+}
+
+.notification-card.urgency-critical {
+  border-left: 3px solid $danger-color;
+  background-color: rgba(248, 113, 113, 0.08);
+}
+
+.notification-toast.urgency-critical {
+  background-color: rgba(34, 22, 26, 0.95);
+  border-color: $danger-border;
+  border-left: 3px solid $danger-color;
+}
+
+.notification-card.urgency-low {
+  opacity: 0.85;
+}
+
+.notification-app-icon {
+  opacity: 0.9;
+}
+
+.notification-app {
+  color: $text-secondary;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+
+.notification-time {
+  color: $text-muted;
+  font-size: 10.5px;
+  font-weight: 500;
+  font-feature-settings: "tnum";
+}
+
+.notification-summary {
+  color: $text-primary;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.notification-body {
+  color: $text-secondary;
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.notification-actions {
+  margin-top: 2px;
+}
+
+.notification-action-btn {
+  min-height: 22px;
+  padding: 0 10px;
+  border-radius: $radius-xs;
+}
+
+// Subtle scrollbars
+scrollbar,
+scrollbar trough {
+  background-color: transparent;
+  border: none;
+}
+
+scrollbar slider {
+  min-width: 4px;
+  min-height: 24px;
+  border-radius: $radius-pill;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+scrollbar slider:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
