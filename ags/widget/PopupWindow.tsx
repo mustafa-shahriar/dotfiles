@@ -2,6 +2,8 @@ import { Astal, Gdk, Gtk } from "ags/gtk3"
 import app from "ags/gtk3/app"
 import { Accessor, Node } from "ags"
 import { closePopup, popupVisible, popupVisibleOnMonitor } from "../lib/popup"
+import { closePasswordPrompt, promptNetwork } from "../lib/wifi"
+import { WifiPopup } from "./Wifi"
 import { AudioPopup } from "./Audio"
 import { CalendarPopup } from "./Clock"
 import { NotificationHistory } from "./Notifications"
@@ -42,6 +44,13 @@ function BasePopupWindow({
       visible={visible}
       onKeyPressEvent={(_self, event) => {
         if (event.keyval === Gdk.KEY_Escape) {
+          if (
+            popupVisible(gdkmonitor, "wifi").peek() &&
+            promptNetwork.peek() !== null
+          ) {
+            closePasswordPrompt()
+            return true
+          }
           closePopup()
           return true
         }
@@ -82,12 +91,16 @@ export default function PopupWindow({
       anchor={Astal.WindowAnchor.TOP | Astal.WindowAnchor.RIGHT}
       marginRight={BAR_POPUP_MARGIN_RIGHT}
       visible={popupVisibleOnMonitor(gdkmonitor, [
+        "wifi",
         "audio",
         "notifications",
         "power",
       ])}
     >
       <box orientation={Gtk.Orientation.VERTICAL}>
+        <box visible={popupVisible(gdkmonitor, "wifi")}>
+          <WifiPopup />
+        </box>
         <box visible={popupVisible(gdkmonitor, "audio")}>
           <AudioPopup />
         </box>

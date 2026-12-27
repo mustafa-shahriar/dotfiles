@@ -2,6 +2,7 @@ import app from "ags/gtk3/app"
 import { Astal, Gdk, Gtk } from "ags/gtk3"
 import Workspace from "./Workspace"
 import SysStats from "./SysStats"
+import Wifi from "./Wifi"
 import Audio from "./Audio"
 import Clock from "./Clock"
 import { Notifications } from "./Notifications"
@@ -36,6 +37,7 @@ export default function Bar({ gdkmonitor }: { gdkmonitor: Gdk.Monitor }) {
         >
           <SysStats />
           <box class="bar-group" spacing={2} valign={Gtk.Align.CENTER}>
+            <Wifi gdkmonitor={gdkmonitor} />
             <Audio gdkmonitor={gdkmonitor} />
             <Notifications gdkmonitor={gdkmonitor} />
             <Power gdkmonitor={gdkmonitor} />

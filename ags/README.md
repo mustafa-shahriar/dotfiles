@@ -1,11 +1,11 @@
 # AGS macOS-style Sway top bar
 
 A GTK3/AGS v2 top bar for Sway with workspaces on the left, a centered clock,
-and system stats, audio, notifications, and power controls on the right.
+and system stats, Wi-Fi, audio, notifications, and power controls on the right.
 
-Audio, calendar, notification, and power panels open on click in separate
-windows below the bar; press Escape or click the active bar item again to close
-them. The power panel offers sleep, Sway logout, and shutdown.
+Wi-Fi, audio, calendar, notification, and power panels open on click in
+separate windows below the bar; press Escape or click the active bar item again
+to close them. The power panel offers sleep, Sway logout, and shutdown.
 
 ## Layout
 
@@ -16,12 +16,14 @@ lib/
   sway.ts                       Sway IPC: workspace state, events, logout
   stats.ts                      CPU and memory polling (/proc)
   popup.ts                      Active popup state per monitor
+  wifi.ts                       NetworkManager Wi-Fi state, scanning, and auth
   audio.ts                      AstalWp output/route state and actions
   notifications.ts              AstalNotifd daemon state, history, and toasts
 widget/
   Bar.tsx                       Top bar window and layout
   Workspace.tsx                 Workspace switcher pills
   SysStats.tsx                  CPU and memory readout pill
+  Wifi.tsx                      Bar icon and Wi-Fi scanner/connection popup
   Audio.tsx                     Bar icon and output/volume popup
   Clock.tsx                     Bar clock and calendar popup
   Power.tsx                     Bar icon and power menu popup
